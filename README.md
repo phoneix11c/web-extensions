@@ -12,7 +12,27 @@ All three extensions are published on Firefox Add-ons. Open a link in Firefox an
 | **NoTrace** | [addons.mozilla.org/firefox/addon/no-trace](https://addons.mozilla.org/en-US/firefox/addon/no-trace/) |
 | **YTtuner** | [addons.mozilla.org/firefox/addon/yttuner](https://addons.mozilla.org/en-US/firefox/addon/yttuner/) |
 
-On **Chrome, Edge and Brave**, build the extension and load it unpacked. See [Getting started](#getting-started) below.
+## Install on Chrome, Edge and Brave
+
+The Chrome builds aren't on the Chrome Web Store yet, so you install them by hand from a zip. It takes about a minute, and you don't need to unzip anything:
+
+1. Open the [latest release](https://github.com/phoneix11c/web-extensions/releases/latest) and download the zip for the extension you want:
+   - `popup-shield-chrome-<version>.zip`
+   - `no-trace-chrome-<version>.zip`
+   - `yt-tuner-chrome-<version>.zip`
+2. Open `chrome://extensions` (`edge://extensions` in Edge, `brave://extensions` in Brave) and turn on **Developer mode** in the top right.
+3. **Drag the zip onto the extensions page** (or onto the window) and confirm. The extension is added right away.
+4. Optional: click the puzzle-piece icon in the toolbar and pin the extension.
+
+**Updating:** download the new zip and drag it onto `chrome://extensions` again. If Chrome adds a second card instead of replacing the old one, remove the old card.
+
+**Notes**
+- Chrome may show a "Disable developer mode extensions" prompt when you restart the browser. Choose to keep them.
+- Chrome refuses to install `.crx` files from outside the Web Store, which is why the zip with Developer mode is the way.
+- If dragging doesn't work in your browser, unzip the file into a folder you'll keep, click **Load unpacked** and select that folder (the one containing `manifest.json`). Don't delete or move the folder afterwards.
+- Popup Shield needs Chrome 121 or newer. NoTrace and YTtuner need Chrome 111 or newer.
+
+To build from source instead, see [Getting started](#getting-started) below.
 
 ## Extensions
 

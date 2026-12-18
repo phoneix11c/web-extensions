@@ -2,13 +2,25 @@
 
 A monorepo for my browser extensions. Each extension supports **Chrome** (and other Chromium browsers such as Edge and Brave) and **Firefox** from a single codebase, using Manifest V3.
 
+## Install on Firefox
+
+All three extensions are published on Firefox Add-ons. Open a link in Firefox and click **Add to Firefox**:
+
+| Extension | Install |
+|---|---|
+| **Popup Shield** | [addons.mozilla.org/firefox/addon/popup-shield](https://addons.mozilla.org/en-US/firefox/addon/popup-shield/) |
+| **NoTrace** | [addons.mozilla.org/firefox/addon/no-trace](https://addons.mozilla.org/en-US/firefox/addon/no-trace/) |
+| **YTtuner** | [addons.mozilla.org/firefox/addon/yttuner](https://addons.mozilla.org/en-US/firefox/addon/yttuner/) |
+
+On **Chrome, Edge and Brave**, build the extension and load it unpacked. See [Getting started](#getting-started) below.
+
 ## Extensions
 
 | Extension | What it does | Chrome | Firefox |
 |---|---|:-:|:-:|
 | [**Popup Shield**](popup-shield/) | Popup blocker. Stops popups, pop-unders and surprise new tabs, with a per-site allowlist, blocked-popup history and strict mode. No network requests, no tracking. | ✓ | ✓ |
 | [**NoTrace**](no-trace/) | Blocks trackers, browser fingerprinting and third-party cookies. Global settings plus per-website overrides. | ✓ | ✓ |
-| [**YTtuner**](yt-tuner/) | Restores dislike counts, sets videos per row and font size, hides Shorts, and blocks ads (Firefox only). | ✓ | ✓ |
+| [**YTtuner**](yt-tuner/) | Restores dislike counts, sets videos per row and font size, hides Shorts, and blocks ads. | ✓ | ✓ |
 
 See each extension's README for features, install steps and how it works.
 
@@ -28,7 +40,7 @@ Each extension is self-contained, with its own `package.json`, build scripts and
 | | Popup Shield | YTtuner |
 |---|---|---|
 | Shared code | `src/` | `src/` |
-| Per-browser files | `manifests/chrome.json`, `manifests/firefox.json` | `chrome/`, `firefox/` (manifest, plus Firefox-only ad blocking) |
+| Per-browser files | `manifests/chrome.json`, `manifests/firefox.json` | `chrome/`, `firefox/` (manifest) |
 | Build script | `tools/build.js` | `tools/build.mjs` |
 | Signing key (git-ignored) | `keys/popup-shield-chrome.pem` | `tools/keys/chrome-key.pem` |
 | Tests | unit and end-to-end (`npm test`, `npm run e2e:*`) | none yet |
